@@ -2403,6 +2403,7 @@ return module.exports; })();
 //   GET  /tv/source?pos=<n>      -> elige la entrada n del menú Fuentes (solo desde la tele)
 //   GET  /tv/input?to=<entrada>  -> cambia directamente a tv/hdmi1..hdmi4 con Vetro (solo desde la tele)
 //   GET  /tv/settings            -> abre la Configuración de la tele con Vetro (solo desde la tele)
+//   GET  /tv/youtube             -> abre YouTube sin anuncios (complemento "Ad-free YouTube" de Vetro; solo desde la tele)
 //   GET  /webcam?id=<n>          -> imagen actual de una webcam de Windy (solo desde la tele)
 //   GET  /launcher?state=<s>     -> la interfaz avisa de si está cargada o se va a un módulo (solo desde la tele)
 'use strict';
@@ -2415,7 +2416,7 @@ var crypto = require('crypto');
 var os = require('os');
 
 var PORT = 8095;
-var VERSION = '24.0.0';
+var VERSION = '25.0.0';
 var config = { atvHost: '192.168.1.35', atvPort: 49153, atvCreds: '', tvHost: '127.0.0.1', tvPort: 8002, tvTls: true, tvToken: '', windyKey: '',
   homeGuard: false, homeKey: false };
 
@@ -2812,7 +2813,7 @@ function tvSource(pos, done) {
 var VETRO = { host: '127.0.0.1', port: 9000 };
 var INPUT_KEYS = { tv: 'XF86DiscretSourceTV', hdmi1: 'XF86DiscretHDMI1', hdmi2: 'XF86DiscretHDMI2',
   hdmi3: 'XF86DiscretHDMI3', hdmi4: 'XF86DiscretHDMI4' };
-function vetroPost(path, obj, what, done) {
+function vetroPost(path, obj, what, done, timeout) {
   var body = JSON.stringify(obj);
   var finished = false;
   function finish(err, d) { if (!finished) { finished = true; done(err, d); } }
@@ -2828,7 +2829,7 @@ function vetroPost(path, obj, what, done) {
       finish(null, d);
     });
   });
-  req.setTimeout(10000, function () { req.abort(); finish(new Error('Vetro no responde')); });
+  req.setTimeout(timeout || 10000, function () { var e = new Error('Vetro no responde'); e.timeout = true; finish(e); req.abort(); });
   req.on('error', function (e) { finish(new Error('Vetro no responde (' + e.message + ')')); });
   req.end(body);
 }
@@ -2847,6 +2848,15 @@ function tvSettings(done) {
     if (!err) log('configuración abierta');
     done(err);
   });
+}
+
+// YouTube sin anuncios: la app oficial (Cobalt) con el complemento de Vetro. Al ser otra app, TizenBrew se queda
+// detrás con el lanzador y Home vuelve a él. La primera vez tras encender la tele puede tardar.
+function tvYoutube(done) {
+  vetroPost('/plugins/youtube/api/open', {}, 'abrir YouTube', function (err) {
+    log(err ? 'youtube: ' + err.message : 'youtube: abierto con Vetro');
+    done(err);
+  }, 35000);
 }
 
 // Tecla Home -> nuestro lanzador. YouTube (TizenTube) se ejecuta dentro de TizenBrew, igual que el lanzador,
@@ -3226,6 +3236,12 @@ function startServer() {
     if (u.pathname === '/tv/settings') {
       return tvSettings(function (err) {
         reply(res, err ? 500 : 200, err ? { ok: false, error: err.message } : { ok: true });
+      });
+    }
+    if (u.pathname === '/tv/youtube') {
+      return tvYoutube(function (err) {
+        // Si Vetro ha dicho que no, el lanzador abre TizenTube; si solo tarda, no, para no abrir los dos
+        reply(res, err ? 500 : 200, err ? { ok: false, error: err.message, fallback: !err.timeout } : { ok: true });
       });
     }
     if (u.pathname === '/tv/input') {

@@ -39,72 +39,67 @@
   #shade {
     position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none;
     background:
-      linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.65) 100%);
+      radial-gradient(60vw 36vw at 100% 0%, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%),
+      radial-gradient(42vw 26vw at 0% 0%, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 100%),
+      linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%);
   }
   #credit {
-    position: fixed; right: 3.2vw; bottom: 1.4vw; font-size: 0.75vw; color: rgba(255,255,255,0.55);
+    position: fixed; right: 2.6vw; bottom: 1.3vw; font-size: 0.8vw; color: rgba(255,255,255,0.6);
     text-shadow: 0 1px 4px rgba(0,0,0,0.6); max-width: 40vw; text-align: right;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
-  /* ---------- Cabecera: hora y tiempo ---------- */
+  /* ---------- Cabecera: webcam a la izquierda; hora y tiempo a la derecha, sin tarjetas ---------- */
   header {
-    position: fixed; top: 1.3vw; left: 1.3vw; right: 1.3vw;
+    position: fixed; top: 2.4vw; left: 2.6vw; right: 2.6vw;
     display: flex; justify-content: space-between; align-items: flex-start;
   }
-  /* Hora y fecha, arriba de la tarjeta del tiempo */
-  .w-clock { display: flex; justify-content: space-between; align-items: baseline;
-             padding-bottom: 0.6vw; margin-bottom: 0.7vw; border-bottom: 1px solid rgba(255,255,255,0.18); }
-  #time { font-size: 2.9vw; font-weight: 200; letter-spacing: -0.08vw; line-height: 1; }
-  #date { font-size: 1vw; font-weight: 500; color: var(--text-soft); text-align: right; white-space: nowrap; }
-
-  /* Cristal transparente: oscurece poco y casi no difumina; la sombra mantiene el texto legible */
   .glass {
     background: var(--glass); border: 1px solid var(--glass-border);
     -webkit-backdrop-filter: blur(8px) saturate(1.2); backdrop-filter: blur(8px) saturate(1.2);
     text-shadow: 0 0.08vw 0.5vw rgba(0, 0, 0, 0.55);
   }
-  /* Mismo ancho que la webcam; el alto lo iguala matchCards() y el contenido se reparte en él */
-  #weather { width: 31vw; padding: 1.3vw 1.6vw 1.2vw; border-radius: 1.6vw;
-             display: flex; flex-direction: column; justify-content: space-between; }
-  /* El reloj se ve siempre; la parte del tiempo aparece cuando llegan los datos */
-  #weather .w-top, #w-hours { opacity: 0; transition: opacity 1s ease; }
-  #weather.ready .w-top, #weather.ready #w-hours { opacity: 1; }
-  #weather .hr-i svg, #w-icon svg { filter: drop-shadow(0 0.08vw 0.3vw rgba(0, 0, 0, 0.5)); }
-  .w-top { display: flex; justify-content: space-between; align-items: flex-start; }
-  #w-city { font-size: 1.15vw; font-weight: 600; }
-  #w-temp { font-size: 3.9vw; font-weight: 300; line-height: 1; margin-top: 0.2vw; }
-  .w-right { text-align: right; }
-  #w-icon { width: 2.6vw; height: 2.6vw; margin-left: auto; }
-  #w-desc { font-size: 0.95vw; font-weight: 600; margin-top: 0.5vw; }
-  #w-hilo { font-size: 0.95vw; font-weight: 500; color: var(--text-soft); margin-top: 0.2vw; }
-  #w-hours { display: flex; justify-content: space-between; margin-top: 1vw; padding-top: 0.9vw; border-top: 1px solid rgba(255,255,255,0.18); }
-  .hr { text-align: center; width: 3.6vw; }
-  .hr-t { font-size: 0.8vw; font-weight: 600; color: var(--text-soft); }
-  .hr-i { width: 1.7vw; height: 1.7vw; margin: 0.45vw auto; }
-  .hr-v { font-size: 1vw; font-weight: 600; }
+  #info { text-align: right; text-shadow: 0 0.06vw 0.25vw rgba(0, 0, 0, 0.55), 0 0.1vw 1vw rgba(0, 0, 0, 0.7); }
+  #time { font-size: 6.4vw; font-weight: 300; letter-spacing: -0.25vw; line-height: 1; }
+  #date { font-size: 1.35vw; font-weight: 500; margin-top: 0.7vw; }
+  /* El reloj se ve siempre; el tiempo aparece cuando llegan los datos */
+  #weather { opacity: 0; transition: opacity 1s ease; }
+  #weather.ready { opacity: 1; }
+  #weather svg { filter: drop-shadow(0 0.08vw 0.3vw rgba(0, 0, 0, 0.5)); }
+  #w-now { display: flex; justify-content: flex-end; align-items: center; margin-top: 0.8vw; font-size: 1.15vw; font-weight: 500; }
+  #w-desc { font-weight: 600; margin-left: 1vw; }
+  #w-icon { width: 2.1vw; height: 2.1vw; margin-left: 0.8vw; }
+  #w-temp { font-size: 1.9vw; margin-left: 0.5vw; }
+  /* Lluvia de las próximas 12 horas: una frase y, solo si va a llover, una barra por hora */
+  #w-rain { font-size: 1.1vw; font-weight: 500; margin-top: 0.6vw; color: rgba(255,255,255,0.85); }
+  #w-rain.wet { color: #a9dcff; font-weight: 600; }
+  #w-bars { display: none; justify-content: flex-end; align-items: flex-end; margin-top: 0.7vw; }
+  #w-bars.show { display: flex; }
+  .bar { width: 1.5vw; margin-left: 0.25vw; text-align: center; }
+  .bar i { display: block; border-radius: 0.3vw; background: rgba(255,255,255,0.35); }
+  .bar.wet i { background: #6ec6ff; }
+  .bar b { display: block; height: 1vw; margin-top: 0.3vw; font-size: 0.8vw; font-weight: 600; line-height: 1vw; color: rgba(255,255,255,0.85); }
 
   /* ---------- Webcam: el cielo de Barcelona ahora ---------- */
-  #webcam { width: 31vw; margin-top: 0; padding: 0.8vw; border-radius: 1.6vw; opacity: 0; transition: opacity 1s ease; }
+  #webcam { width: 22vw; opacity: 0; transition: opacity 1s ease; text-shadow: 0 0.08vw 0.5vw rgba(0, 0, 0, 0.7); }
   #webcam.ready { opacity: 1; }
-  #cam-view { position: relative; display: block; width: 100%; padding-top: 56.25%; border-radius: 1vw; overflow: hidden; background: rgba(0,0,0,0.25); }
+  #cam-view { position: relative; display: block; width: 100%; padding-top: 56.25%; border-radius: 1.1vw; overflow: hidden; background: rgba(0,0,0,0.25);
+              box-shadow: 0 0.6vw 2vw rgba(0,0,0,0.4), 0 0 0 0.08vw rgba(255,255,255,0.25); }
   .cam-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
   .cam-img.show { opacity: 1; }
   /* Una sola línea: nombre y hora de la imagen a la izquierda, aviso de Windy a la derecha */
-  .cam-info { display: flex; justify-content: space-between; align-items: baseline; margin: 0.55vw 0.3vw 0; font-size: 0.9vw; }
+  .cam-info { display: flex; justify-content: space-between; align-items: baseline; margin: 0.6vw 0.3vw 0; font-size: 0.8vw; white-space: nowrap; }
   #cam-name { font-weight: 600; }
-  #cam-age { font-weight: 500; color: var(--text-soft); }
-  #cam-age:before { content: "\00B7"; margin: 0 0.4vw; }
+  #cam-age { font-weight: 500; }
+  #cam-age:before { content: "\00B7"; margin: 0 0.35vw; }
   #cam-age:empty:before { content: none; }
-  #cam-credit { color: var(--text-soft); white-space: nowrap; }
+  #cam-credit { color: rgba(255,255,255,0.8); font-size: 0.75vw; }
 
   /* ---------- Iconos ---------- */
   /* Una sola fila a la vista: las dos ocupan el mismo sitio y abajo/arriba cambia de una a otra */
   #rows { position: fixed; left: 0; right: 0; bottom: 3.4vw; height: 8.92vw; }
   .row { position: absolute; left: 50%; bottom: 0; display: flex; width: max-content;
-         padding: 1.1vw 1vw; border-radius: 2.4vw;
-         background: var(--glass); border: 1px solid var(--glass-border);
-         -webkit-backdrop-filter: blur(8px) saturate(1.2); backdrop-filter: blur(8px) saturate(1.2);
+         padding: 0.9vw 0;
          opacity: 0; pointer-events: none; transform: translate(-50%, 2.5vw);
          transition: opacity 0.35s ease, transform 0.45s cubic-bezier(.2,.8,.2,1); }
   .row.above { transform: translate(-50%, -2.5vw); }
@@ -113,22 +108,22 @@
   .dot { width: 0.55vw; height: 0.55vw; margin: 0 0.35vw; border-radius: 50%; background: rgba(255,255,255,0.35); transition: background 0.3s ease, transform 0.3s ease; }
   .dot.on { background: rgba(255,255,255,0.95); transform: scale(1.2); }
   #label {
-    position: fixed; left: 0; right: 0; text-align: center;
+    position: fixed; left: 0; width: 30vw; text-align: center;
     font-size: 1.35vw; font-weight: 600; letter-spacing: 0.02vw;
     opacity: 0; transition: opacity 0.25s ease, top 0.25s ease;
-    text-shadow: 0 0.2vw 1vw rgba(0,0,0,0.5);
+    text-shadow: 0 0.08vw 0.3vw rgba(0,0,0,0.75), 0 0.1vw 1.2vw rgba(0,0,0,0.8);
   }
   #label.show { opacity: 1; }
-  #label small { display: block; font-size: 0.85vw; font-weight: 500; color: var(--text-soft); margin-top: 0.25vw; }
+  #label small { display: block; font-size: 0.9vw; font-weight: 500; color: rgba(255,255,255,0.9); margin-top: 0.25vw; }
   .tile {
     position: relative; overflow: hidden;
     display: flex; align-items: center; justify-content: center; flex-direction: column;
-    box-shadow: 0 0.5vw 1.4vw rgba(0,0,0,0.4);
+    box-shadow: 0 0.5vw 1.4vw rgba(0,0,0,0.35), inset 0 0 0 0.07vw rgba(255,255,255,0.12);
     transform: scale(1); transition: transform 0.28s cubic-bezier(.2,.8,.2,1), box-shadow 0.28s ease;
     color: #fff; line-height: 1;
   }
-  .big, .small { width: 11.2vw; height: 6.72vw; margin: 0 0.55vw; border-radius: 1.15vw; }
-  .tile.focus { transform: scale(1.15) translateY(-0.6vw); box-shadow: 0 1.8vw 3vw rgba(0,0,0,0.6); z-index: 2; }
+  .big, .small { width: 11.9vw; height: 7.14vw; margin: 0 0.6vw; border-radius: 1.3vw; }
+  .tile.focus { transform: scale(1.11) translateY(-0.4vw); box-shadow: 0 1.6vw 3vw rgba(0,0,0,0.55), 0 0 0 0.22vw rgba(255,255,255,0.95); z-index: 2; }
   .tile.pressed { transform: scale(1.06); }
   .tile::after {
     content: ""; position: absolute; top: -50%; left: -60%; width: 50%; height: 200%;
@@ -137,19 +132,14 @@
   }
   .tile.focus::after { animation: shine 1.1s ease 0.15s 1; }
   @keyframes shine { 0% { opacity: 1; transform: rotate(20deg) translateX(-100%); } 100% { opacity: 0; transform: rotate(20deg) translateX(520%); } }
-  .badge {
-    position: absolute; top: 0.45vw; right: 0.5vw; font-size: 0.55vw; font-weight: 700; letter-spacing: 0.04vw;
-    padding: 0.18vw 0.4vw; border-radius: 0.4vw; background: rgba(0,0,0,0.35); color: rgba(255,255,255,0.9);
-  }
-
   /* Composiciones propias: colores y tipografías de cada marca, sin copiar sus logotipos */
   .tile b, .tile i, .tile em { font-style: normal; }
-  .t-netflix  { background: radial-gradient(120% 120% at 50% 40%, #1c1c1e 0%, #000 75%); }
+  .t-netflix  { background: radial-gradient(120% 130% at 50% 0%, #3a0507 0%, #0a0000 70%); }
   .t-netflix b { font-family: "Bebas Neue", "Inter", sans-serif; color: #e50914; font-size: 3.4em; letter-spacing: 0.02em; }
-  .t-hbo      { background: linear-gradient(180deg, #232326 0%, #0c0c0d 100%); text-align: center; }
+  .t-hbo      { background: linear-gradient(160deg, #3a3a40 0%, #0c0c0e 100%); text-align: center; }
   .t-hbo b    { display: block; font-family: "Montserrat"; font-weight: 900; font-size: 2.2em; letter-spacing: -0.06em; line-height: 0.82; }
   .t-hbo em   { display: block; font-family: "Montserrat"; font-weight: 800; font-size: 2.2em; letter-spacing: -0.05em; line-height: 0.82; }
-  .t-appletv  { background: linear-gradient(180deg, #232326 0%, #0c0c0d 100%); }
+  .t-appletv  { background: linear-gradient(160deg, #2a2a2e 0%, #000 100%); }
   .t-appletv b{ display: flex; align-items: center; }
   .t-appletv svg { width: 2.3em; height: 2.75em; margin-right: 0.15em; margin-top: -0.25em; }
   .t-appletv b span { font-weight: 600; font-size: 3.8em; letter-spacing: -0.05em;
@@ -159,11 +149,13 @@
   .t-disney .arc { width: 78%; height: 1.6em; margin-bottom: -0.6em; }
   .t-disney b { font-family: "Kaushan Script", cursive; font-weight: 400; font-size: 2.35em; text-shadow: 0 0 0.35em rgba(160,200,255,0.35); }
   .t-disney b span { font-family: "Montserrat"; font-weight: 600; font-size: 0.75em; margin-left: 0.05em; }
-  .t-mov, .t-mov-sp { background: linear-gradient(180deg, #232326 0%, #0c0c0d 100%); }
+  .t-mov      { background: linear-gradient(160deg, #112233 0%, #05080f 100%); }
+  .t-mov-sp   { background: linear-gradient(160deg, #0b6fd6 0%, #052a66 100%); }
   .t-mov b, .t-mov-sp b { font-family: "Montserrat"; font-weight: 900; font-size: 2.6em; letter-spacing: -0.04em; line-height: 1; }
   .t-mov small, .t-mov-sp small { font-family: "Montserrat"; font-weight: 700; font-size: 0.78em; letter-spacing: 0.16em;
                  text-transform: uppercase; margin-top: 0.3em; color: #019df4; }
-  .t-prime    { background: #4f6fe4; }
+  .t-mov-sp small { color: #fff; }
+  .t-prime    { background: linear-gradient(160deg, #2a9df4 0%, #1646c0 100%); }
   .t-prime b  { font-family: "Montserrat"; font-weight: 700; font-size: 1.75em; letter-spacing: -0.04em; }
   .t-prime .smile { width: 3.6em; height: 1em; margin-top: -0.1em; }
   .t-youtube  { background: #f4f4f4; }
@@ -185,7 +177,7 @@
   .t-usb svg  { width: 4em; height: 4em; }
   .t-ajustes  { background: linear-gradient(180deg, #8e9299 0%, #5b5f67 100%); }
   .t-ajustes svg { width: 4.2em; height: 4.2em; }
-  .big, .small { font-size: 0.95vw; }
+  .big, .small { font-size: 1vw; }
 
   /* ---------- Avisos ---------- */
   #toast {
@@ -203,28 +195,19 @@
 
   <header>
     <div>
-      <div id="webcam" class="glass">
+      <div id="webcam">
         <a id="cam-view" href="https://www.windy.com/webcams" onclick="return false"><img class="cam-img" id="cam0" alt=""><img class="cam-img" id="cam1" alt=""></a>
         <div class="cam-info"><span><span id="cam-name"></span><span id="cam-age"></span></span><span id="cam-credit">Webcams provided by Windy.com</span></div>
       </div>
     </div>
-    <div id="weather" class="glass">
-      <div class="w-clock">
-        <div id="time">--:--</div>
-        <div id="date"></div>
+    <div id="info">
+      <div id="time">--:--</div>
+      <div id="date"></div>
+      <div id="weather">
+        <div id="w-now"><span id="w-hilo"></span><span id="w-desc"></span><span id="w-icon"></span><span id="w-temp"></span></div>
+        <div id="w-rain"></div>
+        <div id="w-bars"></div>
       </div>
-      <div class="w-top">
-        <div>
-          <div id="w-city">Barcelona</div>
-          <div id="w-temp">--°</div>
-        </div>
-        <div class="w-right">
-          <div id="w-icon"></div>
-          <div id="w-desc"></div>
-          <div id="w-hilo"></div>
-        </div>
-      </div>
-      <div id="w-hours"></div>
     </div>
   </header>
 
@@ -238,6 +221,8 @@
 var BRIDGE = "http://127.0.0.1:8095";
 var WEATHER = { city: "Barcelona", lat: 41.3874, lon: 2.1686 };
 var PHOTO_SECONDS = 120;
+// Fotos distintas cada semana: cuántas de la estación del año (de día) y cuántas nocturnas (de noche)
+var WEEK_DAY = 12, WEEK_NIGHT = 8;
 // Webcams de Windy que se alternan en la tarjeta (necesitan la clave de Windy en el puente)
 var WEBCAMS = [{ id: "1450823786", name: "Collserola" }, { id: "1450823411", name: "Port Olímpic" }];
 var WEBCAM_SECONDS = 30;
@@ -259,11 +244,12 @@ var TWITCH_ICON = '<svg viewBox="0 0 24 26"><path d="M4 2h17v11.5l-5 5h-4l-3 3v-
 var PLEX_X = '<svg viewBox="0 0 10 13"><path d="M1 0h4l4.5 6.5L5 13H1l4.5-6.5z" fill="#e5a00d"/></svg>';
 
 // type: "atv" abre una app del Apple TV, "input" cambia directamente de entrada (con Vetro),
-// "src" elige una entrada del menú Fuentes, "module" abre un módulo de TizenBrew,
+// "src" elige una entrada del menú Fuentes, "youtube" abre YouTube sin anuncios con Vetro
+// (y si no puede, el módulo TizenTube de TizenBrew),
 // "settings" abre la Configuración de la tele (con Vetro)
 var ROWS = [
   [
-    { name: "Movistar+ Deportes", cls: "t-mov-sp",  type: "input", to: "hdmi3",           html: "<b>M+</b><small>Deportes</small>", sub: "Canales en directo en el descodificador", badge: "EN DIRECTO" },
+    { name: "Movistar+ Deportes", cls: "t-mov-sp",  type: "input", to: "hdmi3",           html: "<b>M+</b><small>Deportes</small>", sub: "Canales en directo en el descodificador" },
     { name: "Movistar+ Movies",   cls: "t-mov",     type: "atv", id: "com.prisatv.yomvi",     html: "<b>M+</b><small>Movies</small>", sub: "Series y películas en el Apple TV" },
     { name: "Netflix",            cls: "t-netflix", type: "atv", id: "com.netflix.Netflix",   html: "<b>NETFLIX</b>" },
     { name: "HBO Max",            cls: "t-hbo",     type: "atv", id: "com.wbd.stream",        html: "<div><b>HBO</b><em>max</em></div>" },
@@ -272,7 +258,7 @@ var ROWS = [
     { name: "Prime Video",        cls: "t-prime",   type: "atv", id: "com.amazon.aiv.AIVApp", html: "<b>prime video</b>" + PRIME_SMILE }
   ],
   [
-    { name: "YouTube",     cls: "t-youtube", type: "module", module: "npm/@foxreis/tizentube", html: "<b>" + YT_ICON + "YouTube</b>", sub: "Sin anuncios, en la tele" },
+    { name: "YouTube",     cls: "t-youtube", type: "youtube", module: "npm/@foxreis/tizentube", html: "<b>" + YT_ICON + "YouTube</b>", sub: "Sin anuncios" },
     { name: "Filmin",      cls: "t-filmin",  type: "atv", id: "com.filmin.filmin", html: "<b>FILMIN</b>" },
     { name: "Plex",        cls: "t-plex",    type: "atv", id: "com.plexapp.plex",  html: "<b>ple" + PLEX_X + "</b>" },
     { name: "DAZN",        cls: "t-dazn",    type: "atv", id: "com.dazn.theApp",   html: "<b>DA<br>ZN</b>" },
@@ -330,19 +316,38 @@ function syncBridge(retries) {
 function rememberToken(data) { if (data && data.tvToken) storeSet("tvToken", data.tvToken); }
 
 // ===================== Fondos =====================
-var photos = [], photoIdx = -1, layer = 0;
+// fondos.json es una biblioteca. Cada foto lleva "when": invierno, primavera, verano, otono o noche.
+// Cada lunes se pasa al siguiente grupo de la estación; al llegar al final de la lista, vuelve a empezar.
+var library = [], photos = [], photoIdx = -1, layer = 0, photoSet = "", isNight = null;
+function seasonOf(d) { return ["invierno", "primavera", "verano", "otono"][Math.floor(((d.getMonth() + 1) % 12) / 3)]; }
+// Número de semana continuo, de lunes a domingo, con la fecha local (1-1-1970 fue jueves)
+function weekNumber(d) { return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000 + 3) / 7); }
+function weekPhotos(list, when, week, count) {
+  var pool = list.filter(function (p) { return p.when === when; }), out = [];
+  for (var i = 0; i < Math.min(count, pool.length); i++) out.push(pool[(week * count + i) % pool.length]);
+  return out;
+}
+function choosePhotos(d) {
+  var night = isNight === null ? d.getHours() >= 20 || d.getHours() < 8 : isNight;
+  var when = night ? "noche" : seasonOf(d), week = weekNumber(d), key = when + week;
+  if (key === photoSet) return;
+  var next = weekPhotos(library, when, week, night ? WEEK_NIGHT : WEEK_DAY);
+  if (!next.length) return;
+  photoSet = key; photos = next; photoIdx = -1;
+  for (var i = photos.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = photos[i]; photos[i] = photos[j]; photos[j] = t; }
+}
 function loadPhotos() {
   var xhr = new XMLHttpRequest();
   xhr.open("GET", "fondos.json");
   xhr.onload = function () {
-    try { photos = JSON.parse(xhr.responseText); } catch (e) { photos = []; }
-    for (var i = photos.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = photos[i]; photos[i] = photos[j]; photos[j] = t; }
+    try { library = JSON.parse(xhr.responseText); } catch (e) { library = []; }
     nextPhoto();
     setInterval(nextPhoto, PHOTO_SECONDS * 1000);
   };
   xhr.send();
 }
 function nextPhoto() {
+  choosePhotos(new Date());
   if (!photos.length) return;
   photoIdx = (photoIdx + 1) % photos.length;
   var p = photos[photoIdx];
@@ -422,7 +427,7 @@ function nextWebcam() {
       document.getElementById("cam-name").textContent = cam.name;
       document.getElementById("cam-age").textContent = timeText(w.updated);
       document.getElementById("cam-view").href = w.link;
-      document.getElementById("webcam").className = "glass ready";
+      document.getElementById("webcam").className = "ready";
       camTimer = setTimeout(nextWebcam, WEBCAM_SECONDS * 1000);
     };
     next.onerror = webcamFailed;
@@ -436,14 +441,43 @@ function nextWebcam() {
 function webcamFailed() {
   camFails++;
   if (camFails < WEBCAMS.length) return nextWebcam();
-  document.getElementById("webcam").className = "glass";
+  document.getElementById("webcam").className = "";
   camFails = 0;
   camTimer = setTimeout(nextWebcam, 5 * 60 * 1000);
 }
 
+// Lluvia o nieve en las próximas 12 horas. Open-Meteo da en cada hora lo caído en la hora ANTERIOR,
+// así que el tramo de 18 a 19 h está en el dato de las 19.
+function rainForecast(d) {
+  var h = d.hourly, start = -1, slots = [], i;
+  for (i = 0; i < h.time.length; i++) if (h.time[i].slice(0, 13) === d.current.time.slice(0, 13)) { start = i; break; }
+  if (start < 0) return { wet: false, text: "", slots: [] };
+  for (i = start; i < start + 12 && i + 1 < h.time.length; i++) {
+    var mm = h.precipitation[i + 1] || 0, prob = h.precipitation_probability[i + 1];
+    if (typeof prob !== "number") prob = mm > 0 ? 100 : 0;
+    slots.push({ hour: parseInt(h.time[i].slice(11, 13), 10), prob: prob, wet: prob >= 40 && mm >= 0.1, code: h.weather_code[i + 1] });
+  }
+  var first = -1, end = -1, top = 0;
+  for (i = 0; i < slots.length; i++) {
+    if (first < 0 && slots[i].wet) first = i;
+    if (first >= 0 && end < 0 && !slots[i].wet) end = i;
+    if (first >= 0 && end < 0) top = Math.max(top, slots[i].prob);
+  }
+  if (first < 0) return { wet: false, text: "Sin lluvia en las próximas 12 horas", slots: slots };
+  var code = slots[first].code, snow = (code >= 71 && code <= 77) || code === 85 || code === 86;
+  var what = snow ? "nieve" : "lluvia", text;
+  what = top >= 60 ? what.charAt(0).toUpperCase() + what.slice(1) : "Posible " + what;
+  if (first === 0 && end < 0) text = what + " durante las próximas horas";
+  else if (first === 0) text = what + " hasta " + hourText(slots[end].hour);
+  else if (end < 0) text = what + " desde " + hourText(slots[first].hour);
+  else text = what + " de " + slots[first].hour + " a " + slots[end].hour + " h";
+  return { wet: true, text: text + " · " + top + " %", slots: slots };
+}
+function hourText(n) { return (n === 1 ? "la " : "las ") + n + " h"; }
+
 function updateWeather() {
   var url = "https://api.open-meteo.com/v1/forecast?latitude=" + WEATHER.lat + "&longitude=" + WEATHER.lon +
-    "&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,is_day" +
+    "&current=temperature_2m,weather_code,is_day&hourly=precipitation,precipitation_probability,weather_code" +
     "&daily=temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=Europe%2FMadrid";
   var xhr = new XMLHttpRequest();
   xhr.open("GET", url);
@@ -452,22 +486,22 @@ function updateWeather() {
     var d;
     try { d = JSON.parse(xhr.responseText); } catch (e) { return; }
     var c = d.current, now = weatherInfo(c.weather_code, c.is_day === 1);
-    document.getElementById("w-city").textContent = WEATHER.city;
     document.getElementById("w-temp").textContent = Math.round(c.temperature_2m) + "°";
     document.getElementById("w-icon").innerHTML = now[0];
     document.getElementById("w-desc").textContent = now[1];
     document.getElementById("w-hilo").textContent = "Máx. " + Math.round(d.daily.temperature_2m_max[0]) + "°  Mín. " + Math.round(d.daily.temperature_2m_min[0]) + "°";
-    // Próximas 12 horas, de 2 en 2, a partir de la hora actual
-    var h = d.hourly, start = 0, nowHour = c.time.slice(0, 13);
-    for (var i = 0; i < h.time.length; i++) if (h.time[i].slice(0, 13) === nowHour) { start = i; break; }
-    var html = "";
-    for (var k = 1; k <= 6 && start + 2 * k < h.time.length; k++) {
-      var j = start + 2 * k, info = weatherInfo(h.weather_code[j], h.is_day[j] === 1);
-      html += '<div class="hr"><div class="hr-t">' + h.time[j].slice(11, 13) + '</div><div class="hr-i">' + info[0] +
-              '</div><div class="hr-v">' + Math.round(h.temperature_2m[j]) + '°</div></div>';
+    isNight = c.is_day !== 1;
+    var rain = rainForecast(d);
+    document.getElementById("w-rain").textContent = rain.text;
+    document.getElementById("w-rain").className = rain.wet ? "wet" : "";
+    var bars = document.getElementById("w-bars"), html = "";
+    for (var k = 0; rain.wet && k < rain.slots.length; k++) {
+      var sl = rain.slots[k];
+      html += '<div class="bar' + (sl.wet ? " wet" : "") + '"><i style="height:' + (0.2 + 1.8 * sl.prob / 100).toFixed(2) + 'vw"></i><b>' + (k % 3 === 0 ? sl.hour : "") + "</b></div>";
     }
-    document.getElementById("w-hours").innerHTML = html;
-    document.getElementById("weather").className = "glass ready";
+    bars.innerHTML = html;
+    bars.className = rain.wet ? "show" : "";
+    document.getElementById("weather").className = "ready";
   };
   xhr.send();
 }
@@ -480,7 +514,7 @@ function build() {
     for (var c = 0; c < ROWS[r].length; c++) {
       var app = ROWS[r][c], el = document.createElement("div");
       el.className = "tile " + (r === 0 ? "big " : "small ") + app.cls;
-      el.innerHTML = app.html + (app.badge ? '<div class="badge">' + app.badge + "</div>" : "");
+      el.innerHTML = app.html;
       (function (rr, cc) {
         el.addEventListener("click", function () { focus(rr, cc); launch(); });
         el.addEventListener("mouseenter", function () { focus(rr, cc); });
@@ -499,9 +533,12 @@ function focus(r, c) {
   var el = tiles[fr][fc], app = ROWS[fr][fc];
   el.className += " focus";
   showRow(fr);
-  var label = document.getElementById("label"), rect = document.getElementById("row" + fr).getBoundingClientRect();
+  var label = document.getElementById("label"), rowTop = document.getElementById("rows").getBoundingClientRect().top, vw = window.innerWidth / 100;
   label.innerHTML = app.name + (app.sub ? "<small>" + app.sub + "</small>" : "");
-  label.style.top = (rect.top - window.innerWidth * (app.sub ? 0.042 : 0.03)) + "px";
+  // offsetLeft no cuenta el zoom ni la animación de la fila, así que el nombre queda centrado desde el principio
+  var center = (window.innerWidth - el.parentNode.offsetWidth) / 2 + el.offsetLeft + el.offsetWidth / 2;
+  label.style.left = Math.max(0, Math.min(center - 15 * vw, 70 * vw)) + "px";
+  label.style.top = (rowTop - (app.sub ? 4.6 : 3.2) * vw) + "px";
   label.className = "show";
   clearTimeout(labelTimer);
   labelTimer = setTimeout(function () { label.className = ""; }, 3000);
@@ -532,7 +569,14 @@ function launch() {
   var app = ROWS[fr][fc], el = tiles[fr][fc];
   el.className += " pressed";
   setTimeout(function () { el.className = el.className.replace(" pressed", ""); }, 180);
-  if (app.type === "module") { toast("Abriendo " + app.name + "…"); return launchModule(app.module); }
+  if (app.type === "youtube") {
+    toast("Abriendo " + app.name + "…", 8000);
+    return request("GET", "/tv/youtube", null, function (err, data) {
+      if (!err) return;
+      if (data && data.fallback === false) return toast("YouTube está tardando en abrirse: " + err.message, 5000);
+      launchModule(app.module);
+    });
+  }
   if (app.type === "settings") {
     toast("Abriendo la Configuración…", 3000);
     return request("GET", "/tv/settings", null, function (err) {
@@ -622,12 +666,6 @@ document.addEventListener("keydown", function (e) {
 });
 
 build();
-// La tarjeta del tiempo con la misma altura que la de la webcam (que la fija su imagen 16:9)
-function matchCards() {
-  document.getElementById("weather").style.minHeight = document.getElementById("webcam").offsetHeight + "px";
-}
-matchCards();
-window.addEventListener("resize", matchCards);
 updateClock();
 setInterval(updateClock, 1000);
 updateWeather();
